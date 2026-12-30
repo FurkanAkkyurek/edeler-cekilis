@@ -619,7 +619,13 @@ function transparencyLog(){
   return L.join('\n');
 }
 
-function download(name, text){
+let dlCap;
+if (window.claude?.use) dlCap = window.claude.use('downloads').catch(() => null);
+async function download(name, text){
+  if (dlCap){
+    const d = await dlCap;
+    if (d){ try { await d.save({filename: name, data: text}); } catch (e) {} return; }
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
   a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
