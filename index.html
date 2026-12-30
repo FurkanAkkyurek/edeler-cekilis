@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edeler Butik Çekiliş</title>
+<meta name="description" content="Edeler Butik Pastaneleri Instagram yorum çekilişi: yorumları yapıştır, kuralları seç, kazananları sahnede çek, şeffaflık kaydını indir.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bordo:#7a0e26;--deep:#3d0512;--night:#1c0208;--ink:#2a0a12;--gold:#f2b544;--gold2:#ffe2a3;--soft:#f7ecee;--line:#ead3d9;--ok:#1f7a4d;--bad:#a3233a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.primary{background:var(--bordo);color:#fff}
+.soft{background:var(--soft);color:var(--bordo)}
+.gold{background:var(--gold);color:var(--deep);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.02em;border-radius:16px;padding:10px 28px;box-shadow:0 6px 0 #b9832a}
+.gold:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 #b9832a}
+.muted{color:#7a5560;font-size:14px}
+.hidden{display:none!important}
+
+/* header */
+.hero{background:radial-gradient(120% 120% at 15% 0%,#a3153a 0%,var(--bordo) 45%,var(--deep) 100%);color:#fff}
+.hero .wrap{display:flex;align-items:center;gap:22px;padding-top:20px;padding-bottom:26px;flex-wrap:wrap}
+.hero img{height:70px;width:auto}
+.hero h1{font-size:clamp(34px,5vw,54px)}
+.hero p{margin:4px 0 0;opacity:.85}
+.hero .go{margin-left:auto}
+
+/* steps */
+.steps{display:grid;gap:26px;padding:30px 0 50px}
+.step{display:grid;grid-template-columns:54px minmax(0,1fr);gap:16px}
+.step .n{width:54px;height:54px;border-radius:50%;background:var(--soft);color:var(--bordo);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:26px}
+.step h2{font-size:30px;color:var(--bordo);margin:6px 0 6px}
+.step p.help{margin:0 0 10px;color:#5a3a43;font-size:15px}
+textarea{width:100%;min-height:260px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45;color:var(--ink);resize:vertical;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;align-items:start}
+.field{display:grid;gap:4px}
+.field>span{font-weight:600;font-size:15px}
+.field small{color:#7a5560;font-size:13px}
+input[type=number],input[type=text]{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:46px;width:100%;color:var(--ink);background:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;min-height:44px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--bordo);flex:none}
+.check small{display:block;color:#7a5560;font-size:13px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.stat{background:var(--soft);border-radius:12px;padding:6px 14px;font-size:14px;color:#5a3a43}
+.stat b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;color:var(--bordo);margin-right:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{background:var(--soft);color:var(--bordo);font-size:14px;min-height:38px;padding:6px 14px}
+.filters button[aria-pressed=true]{background:var(--bordo);color:#fff}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:#7a5560;font-weight:600;position:sticky;top:0;background:#fff}
+td.bad{color:var(--bad)}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
+@media(max-width:600px){table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 12px;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}}
+.fp{font-family:ui-monospace,Menlo,monospace;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;word-break:break-all}
+.winners{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px;background:#fff}
+.card .rank{font-size:13px;color:var(--bordo);font-weight:700}
+.card .u{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1.1;word-break:break-all}
+.card .u a{color:var(--ink);text-decoration:none}
+.card.bak{background:#fffaf0}.card.bak .rank{color:#9a6a12}
+.card label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:40px}
+.card input{width:20px;height:20px;accent-color:var(--ok)}
+.small{font-size:14px;padding:8px 12px;min-height:40px}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#7a5560;font-size:14px}
+footer a{color:var(--bordo)}
+
+/* ===== stage ===== */
+#stage{position:fixed;inset:0;z-index:50;background:radial-gradient(90% 70% at 50% 42%,#8e1230 0%,var(--deep) 55%,var(--night) 100%);color:#fff;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;user-select:none}
+#stage .rays{position:absolute;left:50%;top:44%;width:240vmax;height:240vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,226,163,.07) 0deg 7deg,transparent 7deg 18deg);animation:rot 60s linear infinite;pointer-events:none;mask:radial-gradient(circle,#000 0 18%,transparent 52%);-webkit-mask:radial-gradient(circle,#000 0 18%,transparent 52%)}
+#stage.fast .rays{animation-duration:6s}
+@keyframes rot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#sparks,#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sTop{position:relative;display:flex;align-items:center;gap:16px;padding:18px 26px;flex-wrap:wrap}
+.sTop img{height:clamp(44px,7vh,74px)}
+.sTop .title{font-family:Anton,Impact,sans-serif;font-size:clamp(22px,3.6vh,38px);letter-spacing:.04em;color:var(--gold2)}
+.sTop .sub{font-size:14px;opacity:.75}
+.sTop .x{margin-left:auto;background:rgba(255,255,255,.1);color:#fff}
+.sMid{position:relative;display:grid;place-items:center;padding:0 20px}
+.badge{font-family:Anton,Impact,sans-serif;font-size:clamp(20px,3.4vh,34px);letter-spacing:.12em;color:var(--gold);text-align:center;margin-bottom:2vh;min-height:1.2em}
+.window{position:relative;width:min(1000px,94vw);height:calc(var(--rh) * 5);--rh:clamp(64px,13vh,140px);overflow:hidden;mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.window .lane{position:absolute;left:0;right:0;top:0;will-change:transform}
+.window .it{height:var(--rh);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:calc(var(--rh) * .62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.55;padding:0 10px}
+.window .frame{position:absolute;left:0;right:0;top:calc(var(--rh) * 2);height:var(--rh);border-top:2px solid rgba(242,181,68,.7);border-bottom:2px solid rgba(242,181,68,.7);background:linear-gradient(90deg,transparent,rgba(242,181,68,.12),transparent);pointer-events:none}
+.reveal{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:1.4vh;text-align:center;pointer-events:none;opacity:0}
+.reveal.on{opacity:1}
+.reveal .who{font-family:Anton,Impact,sans-serif;font-size:clamp(44px,min(12vw,17vh),200px);line-height:1;color:var(--gold);text-shadow:0 0 40px rgba(242,181,68,.55),0 6px 0 rgba(0,0,0,.35);padding:0 4vw;max-width:100%;overflow-wrap:anywhere}
+.reveal.on .who{animation:slam .7s cubic-bezier(.2,1.6,.4,1)}
+.reveal .meta{font-size:clamp(15px,2.2vh,22px);opacity:.85}
+@keyframes slam{0%{transform:scale(2.4);opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.on{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.count{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:clamp(120px,34vh,360px);color:var(--gold2);pointer-events:none}
+.count span{animation:cnt .8s ease-out both}
+@keyframes cnt{0%{transform:scale(1.8);opacity:0}30%{opacity:1}100%{transform:scale(.7);opacity:0}}
+.sBot{position:relative;display:grid;gap:12px;justify-items:center;padding:10px 20px 22px}
+.dots{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dot{min-width:42px;height:42px;border-radius:21px;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:20px;padding:0 12px;color:rgba(255,255,255,.6)}
+.dot.done{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.dot.bak{border-style:dashed}
+.dot.done.bak{background:var(--gold2);border-color:var(--gold2)}
+.sBot .row{justify-content:center}
+.sBot .ghost{background:rgba(255,255,255,.12);color:#fff}
+.sBot .fp2{font-family:ui-monospace,Menlo,monospace;font-size:12px;opacity:.6;text-align:center}
+.final{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:2.4vh;padding:0 20px;text-align:center}
+.final h2{font-size:clamp(40px,8vh,84px);color:var(--gold2)}
+.final ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;width:min(1100px,94vw)}
+.final li{background:rgba(255,255,255,.08);border:1px solid rgba(242,181,68,.35);border-radius:18px;padding:14px 16px;animation:up .5s ease-out both}
+.final li b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(22px,3.4vh,36px);color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.final li small{opacity:.75}
+.final li.bak b{color:var(--gold2)}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.kbd{font-size:12px;opacity:.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="logo.png" alt="Edeler Butik Pastaneleri">
+    <div>
+      <h1>Instagram çekilişi</h1>
+      <p>Yorumları yapıştır, kuralı seç, kazananları sahnede çek.</p>
+    </div>
+    <button class="gold go" id="openStage2">SAHNEYİ AÇ</button>
+  </div>
+</header>
+
+<main class="wrap steps">
+  <section class="step">
+    <div class="n">1</div>
+    <div>
+      <h2>Yorumları yapıştır</h2>
+      <p class="help">Gönderiyi bilgisayardan aç, bütün yorumları yükle, yorum alanını seçip kopyala ve buraya yapıştır. Yazanı ve etiketlenen hesapları araç kendisi ayırır. "kullanıcı: @a @b @c" biçimindeki satırlar ve yorum dışa aktarma dosyaları (.txt, .csv) da olur.</p>
+      <textarea id="raw" spellcheck="false" aria-label="Yorumlar"></textarea>
+      <p class="muted" id="sampleNote">Kutudakiler örnek yorumlar; kendi yorumlarınızı yapıştırınca silinir.</p>
+      <div class="row">
+        <label class="soft" style="border-radius:12px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;cursor:pointer">Dosyadan yükle<input type="file" id="file" accept=".txt,.csv,.json,text/plain" hidden></label>
+        <button class="soft" id="clearBtn">Kutuyu temizle</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="n">2</div>
+    <div>
+      <h2>Kurallar</h2>
+      <div class="grid2">
+        <label class="field"><span>Çekiliş başlığı</span><input type="text" id="title" value="YILBAŞI ÇEKİLİŞİ" maxlength="40"><small>Sahnenin üstünde görünür.</small></label>
+        <label class="field"><span>Kaç kazanan</span><input type="number" id="nWin" min="1" max="50" value="5" inputmode="numeric"></label>
+        <label class="field"><span>Kaç yedek</span><input type="number" id="nBak" min="0" max="20" value="2" inputmode="numeric"></label>
+        <label class="field"><span>En az kaç etiket</span><input type="number" id="minTags" min="0" max="20" value="3" inputmode="numeric"><small>Aynı kişiyi tekrar, kendini ya da markayı etiketlemek sayılmaz.</small></label>
+        <label class="field"><span>Kişi başı en fazla şans</span><input type="number" id="cap" min="0" max="999" value="0" inputmode="numeric"><small>0 = sınır yok</small></label>
+        <label class="field"><span>Katılamayacak hesaplar</span><input type="text" id="exclude" value="butik_pastaneleri"><small>Virgülle ayırın: marka, çalışanlar…</small></label>
+      </div>
+      <div style="margin-top:10px;display:grid;gap:4px">
+        <label class="check"><input type="checkbox" id="perComment" checked><span>Her geçerli yorum ayrı bir şans<small>Kapalıysa her kişi tek şans alır.</small></span></label>
+        <label class="check"><input type="checkbox" id="dedupe" checked><span>Aynı kişileri tekrar etiketleyen yorumları bir kez say</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="n">3</div>
+    <div>
+      <h2>Katılımcıları kontrol et</h2>
+      <div class="stats" id="stats"></div>
+      <div class="filters" id="filters">
+        <button data-f="all" aria-pressed="true">Hepsi</button>
+        <button data-f="ok" aria-pressed="false">Geçerli</button>
+        <button data-f="bad" aria-pressed="false">Geçersiz</button>
+      </div>
+      <div class="scroll"><table><thead><tr><th>Yazan</th><th>Etiketler</th><th>Durum</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="muted" style="margin:12px 0 4px">Liste parmak izi (SHA-256). Çekilişten önce paylaşırsanız listenin sonradan değişmediğini herkes kontrol edebilir:</p>
+      <div class="fp" id="fp">…</div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="n">4</div>
+    <div>
+      <h2>Sahnede çek</h2>
+      <p class="help">Sahne tam ekran açılır; canlı yayında ya da ekran kaydında gösterin. Boşluk tuşu veya düğme ile sıradaki kazananı çekin.</p>
+      <div class="row">
+        <button class="gold" id="openStage">SAHNEYİ AÇ</button>
+        <label class="check" style="margin:0"><input type="checkbox" id="sound" checked><span>Ses</span></label>
+        <label class="check" style="margin:0"><input type="checkbox" id="countdown" checked><span>3-2-1 geri sayım</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="n">5</div>
+    <div>
+      <h2>Sonuçlar ve şeffaflık kaydı</h2>
+      <div class="winners" id="winners"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="primary" id="copyAnn">Duyuru metnini kopyala</button>
+        <button class="primary" id="dlLog">Şeffaflık kaydını indir</button>
+        <button class="soft" id="resetDraw">Çekilişi sıfırla</button>
+      </div>
+      <p class="muted" id="proofLine"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Edeler Butik Pastaneleri · Karaman · <a href="https://www.instagram.com/butik_pastaneleri/">@butik_pastaneleri</a> · Kazananlar tarayıcının güvenli rastgele sayı üreteciyle (crypto.getRandomValues) seçilir; hiçbir veri sunucuya gönderilmez.</div>
+</footer>
+
+<!-- STAGE -->
+<div id="stage" class="hidden" role="dialog" aria-modal="true" aria-label="Çekiliş sahnesi">
+  <div class="rays"></div>
+  <canvas id="sparks"></canvas>
+  <div class="sTop">
+    <img src="logo.png" alt="Edeler Butik Pastaneleri">
+    <div><div class="title" id="sTitle">YILBAŞI ÇEKİLİŞİ</div><div class="sub" id="sSub"></div></div>
+    <button class="x" id="closeStage">Kapat (Esc)</button>
+  </div>
+  <div class="sMid">
+    <div style="display:grid;justify-items:center;width:100%">
+      <div class="badge" id="badge">HAZIR</div>
+      <div class="window" id="win"><div class="lane" id="lane"></div><div class="frame"></div></div>
+    </div>
+    <div class="reveal" id="reveal"><div class="badge" id="rBadge"></div><div class="who" id="who"></div><div class="meta" id="rMeta"></div></div>
+    <div class="count" id="count"></div>
+    <div class="final hidden" id="final"><h2>KAZANANLAR</h2><ol id="finalList"></ol><div class="kbd">Tebrikler! Kazananlar bize DM'den ulaşabilir.</div></div>
+  </div>
+  <div class="sBot">
+    <div class="dots" id="dots"></div>
+    <div class="row">
+      <button class="gold" id="drawBtn">1. KAZANANI ÇEK</button>
+      <button class="ghost" id="showFinal">Tüm kazananlar</button>
+    </div>
+    <div class="fp2" id="sFp"></div>
+  </div>
+  <canvas id="confetti"></canvas>
+  <div class="flash" id="flash"></div>
+</div>
+
+<script>
+(() => {
+const SAMPLE = `ayse.krmn
+2g
+@zeynep_yildiz @mert.k70 @elif.sahin
+Yanıtla
+burak_7o
+3g
+@kaan.ozkan @deniz_ay @selin.cetin
+1 beğenme
+Yanıtla
+ayse.krmn
+1g
+@zeynep_yildiz @mert.k70 @elif.sahin
+Yanıtla
+ayse.krmn
+1g
+@hatice.dmr @ali_kara70 @nur.sena
+Yanıtla
+mehmet.yasar
+2g
+@ahmet_ylmz @fatma.cn
+Yanıtla
+gul.tasci
+3g
+@emre.gunes @irem_aksoy @busra.cakir
+Yanıtla
+emre.gunes
+2g
+@gul.tasci @gul.tasci @gul.tasci
+Yanıtla
+sude_karaman
+1g
+@ecrin.ak @ilknur.70 @beyza_n
+Yanıtla
+oguz.eryigit
+2g
+@ayse.lw @busra.oz @fadime.d
+Yanıtla
+merve.zc
+3g
+Çok güzel pastalar 😍
+Yanıtla
+kerem.uyar
+1g
+@butik_pastaneleri @sevgi.uyar @elf.uyar
+Yanıtla
+ilayda.ysl
+3g
+@nuray.ysl @ismail.ysl @sadettin.y
+Yanıtla
+ilayda.ysl
+3g
+@umit.uysal @horzum.ebru @aysecoban
+Yanıtla
+seda.bildirici
+2g
+@karapinar.k @ercan.s @saliha.e
+Yanıtla
+hilal.aydin
+1g
+@osman.dass @emre.ulu @ecrin.aiseki
+Yanıtla
+furkan.70
+2g
+@tuba.ak @sinan.k @melek.oz
+Yanıtla`;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const USER = /^[A-Za-z0-9._]{1,30}$/;
+const TIME = /^\d+\s?(sn|s|dk|d|sa|h|g|gün|hf|w|ay|y|hafta|saat|dakika)$/i;
+const NOISE = /^(yanıtla|reply|senin için|beğen|daha fazla.*|yanıtları gör.*|gizli yorumları.*|orijinal ses|takip et|düzenlendi|edited|•|·|\d+\s*(beğenme|likes?|yanıt).*|\d+\s*(gün|saat|dakika|hafta)\s*önce|.*diğer kişi beğendi|.*beğendi)$/i;
+const MENTION = /@([A-Za-z0-9._]{1,30})/g;
+
+let comments = [], pool = [], winners = [], draws = [], fingerprint = '', listText = '', filter = 'all', startedAt = null;
+
+/* ---------- parsing ---------- */
+function parse(raw){
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const out = []; let author = null;
+  for (let line of lines){
+    // CSV export: username,comment  or  "username","comment"
+    const csv = line.match(/^"?@?([A-Za-z0-9._]{1,30})"?\s*[;,\t]\s*"?(.*?)"?$/);
+    const tags = [...line.matchAll(MENTION)].map(m => m[1].toLowerCase());
+    if (csv && !line.startsWith('@') && /@/.test(csv[2])){
+      out.push({author: csv[1].toLowerCase(), text: csv[2], tags: [...csv[2].matchAll(MENTION)].map(m => m[1].toLowerCase())}); continue;
+    }
+    const colon = line.match(/^@?([A-Za-z0-9._]{1,30})\s*:\s*(.*)$/);
+    if (colon && !line.startsWith('@')){ out.push({author: colon[1].toLowerCase(), text: colon[2], tags: [...colon[2].matchAll(MENTION)].map(m => m[1].toLowerCase())}); continue; }
+    if (tags.length){
+      const first = line.split(/\s+/)[0];
+      if (!first.startsWith('@') && USER.test(first) && line.split(/\s+/).length > 1){ out.push({author: first.toLowerCase(), text: line, tags}); continue; }
+      if (author) out.push({author, text: line, tags});
+      continue;
+    }
+    if (USER.test(line) && !TIME.test(line) && !NOISE.test(line) && !/^\d+$/.test(line)){ author = line.toLowerCase(); continue; }
+    if (author && !NOISE.test(line) && !TIME.test(line)) out.push({author, text: line, tags: []});
+  }
+  return out;
+}
+
+function rules(){
+  return {
+    title: ($('title').value || 'ÇEKİLİŞ').trim(),
+    nWin: Math.max(1, +$('nWin').value || 1), nBak: Math.max(0, +$('nBak').value || 0),
+    minTags: Math.max(0, +$('minTags').value || 0), perComment: $('perComment').checked,
+    dedupe: $('dedupe').checked, cap: Math.max(0, +$('cap').value || 0),
+    exclude: [...new Set($('exclude').value.split(/[,\s]+/).map(s => s.replace(/^@/, '').toLowerCase()).filter(Boolean))]
+  };
+}
+
+async function sha256(text){
+  if (!crypto.subtle) return 'tarayıcı desteklemiyor';
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function evaluate(){
+  const r = rules(); const ex = new Set(r.exclude); const seen = new Set();
+  comments = parse($('raw').value).map(c => {
+    const uniq = [...new Set(c.tags)].filter(t => t !== c.author && !ex.has(t));
+    let ok = true, why = '';
+    if (ex.has(c.author)){ ok = false; why = 'Katılamaz hesap'; }
+    else if (uniq.length < r.minTags){ ok = false; why = uniq.length ? `${uniq.length} geçerli etiket` : 'Etiket yok'; }
+    else if (r.dedupe){ const k = c.author + '|' + [...uniq].sort().join(','); if (seen.has(k)){ ok = false; why = 'Tekrar eden yorum'; } else seen.add(k); }
+    return {...c, uniq, ok, why};
+  });
+  const w = new Map();
+  for (const c of comments) if (c.ok) w.set(c.author, (w.get(c.author) || 0) + 1);
+  pool = [...w].map(([user, n]) => ({user, comments: n, weight: r.perComment ? (r.cap ? Math.min(n, r.cap) : n) : 1}))
+               .sort((a, b) => a.user.localeCompare(b.user));
+  listText = pool.map(p => `${p.user}\t${p.weight}`).join('\n');
+  const fpNow = listText;
+  sha256(listText).then(h => { if (fpNow !== listText) return; fingerprint = h; $('fp').textContent = pool.length ? h : '—'; $('sFp').textContent = pool.length ? 'Liste parmak izi: ' + h.slice(0, 16) + '…' : ''; });
+  renderStats(); renderRows(); renderStageMeta();
+}
+
+function entries(list = pool){ return list.reduce((a, p) => a + p.weight, 0); }
+function remaining(){ const used = new Set(winners.map(w => w.user)); return pool.filter(p => !used.has(p.user)); }
+
+function renderStats(){
+  $('stats').innerHTML = [[comments.length, 'yorum'], [comments.filter(c => c.ok).length, 'geçerli yorum'], [pool.length, 'katılımcı'], [entries(), 'şans']]
+    .map(([n, l]) => `<span class="stat"><b>${n}</b>${l}</span>`).join('');
+}
+function renderRows(){
+  const list = comments.filter(c => filter === 'all' || (filter === 'ok' ? c.ok : !c.ok));
+  $('rows').innerHTML = list.map(c => `<tr><td><b>${esc(c.author)}</b></td><td>${c.tags.length ? c.tags.map(t => `<span class="pill">@${esc(t)}</span>`).join('') : `<span class="muted">${esc(c.text.slice(0, 60))}</span>`}</td><td class="${c.ok ? '' : 'bad'}">${c.ok ? 'Geçerli' : esc(c.why)}</td></tr>`).join('')
+    || `<tr><td colspan="3" class="muted">Henüz yorum yok.</td></tr>`;
+}
+
+/* ---------- fair pick ---------- */
+function randBelow(n){ const a = new Uint32Array(1); const lim = Math.floor(4294967296 / n) * n; let x; do { crypto.getRandomValues(a); x = a[0]; } while (x >= lim); return x % n; }
+function pick(){
+  const rem = remaining(); const total = entries(rem); const roll = randBelow(total);
+  let x = roll; let user = rem[rem.length - 1].user;
+  for (const p of rem){ if (x < p.weight){ user = p.user; break; } x -= p.weight; }
+  return {user, roll, total, candidates: rem.length};
+}
+
+/* ---------- sound ---------- */
+let actx = null;
+function tone(f, d = 0.04, v = 0.12, type = 'triangle'){
+  if (!$('sound').checked) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d + 0.02);
+  } catch (e) {}
+}
+function boom(){
+  if (!$('sound').checked) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.5);
+    g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.65);
+  } catch (e) {}
+  [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone(f, 0.35, 0.09), 120 + i * 90));
+}
+
+/* ---------- stage ---------- */
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+let busy = false;
+
+function renderStageMeta(){
+  const r = rules();
+  $('sTitle').textContent = r.title.toUpperCase();
+  $('sSub').textContent = `${pool.length} katılımcı · ${entries()} şans · ${r.minTags} etiket kuralı`;
+  const total = r.nWin + r.nBak;
+  $('dots').innerHTML = Array.from({length: total}, (_, i) => {
+    const bak = i >= r.nWin, w = winners[i];
+    return `<span class="dot ${w ? 'done' : ''} ${bak ? 'bak' : ''}" title="${bak ? (i - r.nWin + 1) + '. yedek' : (i + 1) + '. kazanan'}">${bak ? 'Y' + (i - r.nWin + 1) : i + 1}</span>`;
+  }).join('');
+  const done = winners.length >= total || !remaining().length;
+  const wonN = winners.filter(w => w.kind === 'win').length;
+  $('drawBtn').textContent = !pool.length ? 'KATILIMCI YOK' : done ? 'ÇEKİLİŞ TAMAM' : (wonN < r.nWin ? `${wonN + 1}. KAZANANI ÇEK` : `${winners.length - r.nWin + 1}. YEDEĞİ ÇEK`);
+  $('drawBtn').disabled = busy || done || !pool.length;
+  $('showFinal').disabled = busy || !winners.length;
+}
+
+function buildLane(chosen){
+  const names = remaining().map(p => p.user);
+  const n = reduce() ? 5 : 46; const list = [];
+  for (let i = 0; i < n; i++) list.push(names[Math.floor(Math.random() * names.length)]);
+  list.push(chosen); list.push(names[Math.floor(Math.random() * names.length)], names[Math.floor(Math.random() * names.length)]);
+  $('lane').innerHTML = ['', ''].concat(list).map(u => `<div class="it">${u ? '@' + esc(u) : ''}</div>`).join('');
+  return n + 2; // index of chosen row in lane (after 2 blank rows)
+}
+
+function rowH(){ return $('lane').firstElementChild?.getBoundingClientRect().height || 100; }
+
+function countdown(){
+  if (!$('countdown').checked || reduce()) return Promise.resolve();
+  return new Promise(res => {
+    let k = 3;
+    const step = () => {
+      if (k === 0){ $('count').innerHTML = ''; res(); return; }
+      $('count').innerHTML = `<span>${k}</span>`; tone(440 + (3 - k) * 110, 0.18, 0.15, 'square'); k--; setTimeout(step, 800);
+    };
+    step();
+  });
+}
+
+async function drawNext(){
+  if (busy) return;
+  const r = rules(); if (winners.length >= r.nWin + r.nBak || !remaining().length) return;
+  busy = true; renderStageMeta();
+  $('final').classList.add('hidden'); $('reveal').classList.remove('on'); $('win').style.visibility = 'visible';
+  const kind = winners.length < r.nWin ? 'win' : 'bak';
+  const nth = kind === 'win' ? winners.length + 1 : winners.length - r.nWin + 1;
+  $('badge').textContent = kind === 'win' ? `${nth}. KAZANAN ÇEKİLİYOR` : `${nth}. YEDEK ÇEKİLİYOR`;
+  const res = pick(); const at = new Date();
+  const idx = buildLane(res.user);
+  $('lane').style.transform = 'translateY(0)';
+  await countdown();
+  $('stage').classList.add('fast');
+  const h = rowH(); const target = -(idx - 2) * h; // chosen in middle (row 2 of window)
+  const dur = reduce() ? 300 : 6200; const t0 = performance.now(); let lastRow = 0;
+  await new Promise(done => {
+    const ease = t => 1 - Math.pow(1 - t, 4);
+    const frame = now => {
+      const t = Math.min(1, (now - t0) / dur); const y = target * ease(t);
+      $('lane').style.transform = `translateY(${y}px)`;
+      const row = Math.floor(-y / h); if (row !== lastRow){ lastRow = row; tone(760 + Math.random() * 240, 0.03, 0.1); }
+      [...$('lane').children].forEach((el, i) => { const d = Math.abs(i - 2 + y / h); el.style.opacity = Math.max(.25, 1 - d * .35); el.style.transform = `scale(${1 - Math.min(d, 2) * .12})`; });
+      if (t < 1) requestAnimationFrame(frame); else done();
+    };
+    requestAnimationFrame(frame);
+  });
+  $('stage').classList.remove('fast');
+  await new Promise(z => setTimeout(z, reduce() ? 0 : 450));
+  // reveal
+  const p = pool.find(x => x.user === res.user);
+  winners.push({user: res.user, kind, follow: false, at: at.toISOString()});
+  draws.push({no: draws.length + 1, kind, nth, user: res.user, roll: res.roll, total: res.total, candidates: res.candidates, weight: p.weight, at: at.toISOString()});
+  if (!startedAt) startedAt = at.toISOString();
+  $('win').style.visibility = 'hidden';
+  $('rBadge').textContent = kind === 'win' ? `${nth}. KAZANAN` : `${nth}. YEDEK`;
+  $('who').textContent = '@' + res.user;
+  $('rMeta').textContent = `${p.comments} geçerli yorum · ${p.weight} şans · ${res.total} şans arasından`;
+  $('badge').textContent = '';
+  void $('reveal').offsetWidth; $('reveal').classList.add('on');
+  $('flash').classList.remove('on'); void $('flash').offsetWidth; $('flash').classList.add('on');
+  boom(); confetti(kind === 'win' ? 220 : 110);
+  busy = false; save(); renderStageMeta(); renderWinners();
+}
+
+function showFinal(){
+  if (!winners.length) return;
+  $('reveal').classList.remove('on'); $('win').style.visibility = 'hidden'; $('badge').textContent = '';
+  $('finalList').innerHTML = winners.map((w, i) => {
+    const n = winners.slice(0, i + 1).filter(x => x.kind === w.kind).length;
+    return `<li class="${w.kind}" style="animation-delay:${i * 0.12}s"><small>${w.kind === 'win' ? n + '. kazanan' : n + '. yedek'}</small><b>@${esc(w.user)}</b></li>`;
+  }).join('');
+  $('final').classList.remove('hidden'); confetti(260); tone(1047, .4, .1);
+}
+
+function openStage(){
+  evaluate();
+  $('stage').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  $('reveal').classList.remove('on'); $('final').classList.add('hidden'); $('win').style.visibility = 'visible';
+  const last = winners[winners.length - 1];
+  $('lane').style.transform = 'translateY(0)';
+  $('lane').innerHTML = ['', '', last ? '@' + esc(last.user) : 'Çekilişe hazır', '', ''].map(t => `<div class="it" style="opacity:${t ? 1 : .3}">${t}</div>`).join('');
+  $('badge').textContent = last ? 'SON ÇEKİLEN' : 'HAZIR';
+  try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch (e) {}
+  sparks.start(); renderStageMeta(); $('drawBtn').focus();
+}
+function closeStage(){
+  $('stage').classList.add('hidden'); document.body.style.overflow = ''; sparks.stop();
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+}
+
+/* floating gold sparks */
+const sparks = (() => {
+  let on = false, ps = [];
+  const cv = $('sparks'), ctx = cv.getContext('2d');
+  const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+  const loop = () => {
+    if (!on) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    while (ps.length < 70) ps.push({x: Math.random() * cv.width, y: cv.height + Math.random() * cv.height * .3, r: (Math.random() * 2 + .6) * devicePixelRatio, v: (Math.random() * .6 + .2) * devicePixelRatio, a: Math.random() * 6});
+    for (const p of ps){ p.y -= p.v * ($('stage').classList.contains('fast') ? 4 : 1); p.a += .03; p.x += Math.sin(p.a) * .4; ctx.globalAlpha = Math.max(0, Math.min(1, p.y / cv.height)) * .8; ctx.fillStyle = '#ffd88a'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    ps = ps.filter(p => p.y > -10); ctx.globalAlpha = 1; requestAnimationFrame(loop);
+  };
+  addEventListener('resize', size);
+  return {start(){ if (on || reduce()) return; on = true; size(); loop(); }, stop(){ on = false; ctx.clearRect(0, 0, cv.width, cv.height); }};
+})();
+
+function confetti(n){
+  if (reduce()) return;
+  const cv = $('confetti'), ctx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#f2b544', '#ffffff', '#ff5d73', '#ffe2a3', '#c81d45'];
+  const ps = Array.from({length: n}, (_, i) => { const left = i % 2 === 0; return {x: left ? -10 : cv.width + 10, y: cv.height * (.55 + Math.random() * .3), vx: (left ? 1 : -1) * (Math.random() * 12 + 6), vy: -Math.random() * 16 - 8, r: Math.random() * 7 + 5, c: cols[i % cols.length], a: Math.random() * 6, s: Math.random() * .3 + .1}; });
+  let f = 0;
+  const loop = () => {
+    ctx.clearRect(0, 0, cv.width, cv.height); f++;
+    for (const p of ps){ p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy += .32; p.a += p.s; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2 * Math.abs(Math.cos(p.a * 2)) + 1); ctx.restore(); }
+    if (f < 220) requestAnimationFrame(loop); else ctx.clearRect(0, 0, cv.width, cv.height);
+  };
+  loop();
+}
+
+/* ---------- results ---------- */
+function renderWinners(){
+  $('winners').innerHTML = winners.length ? winners.map((w, i) => {
+    const n = winners.slice(0, i + 1).filter(x => x.kind === w.kind).length;
+    const p = pool.find(x => x.user === w.user);
+    return `<div class="card ${w.kind}">
+      <span class="rank">${w.kind === 'win' ? n + '. kazanan' : n + '. yedek'}</span>
+      <span class="u"><a href="https://www.instagram.com/${encodeURIComponent(w.user)}/" target="_blank" rel="noopener">@${esc(w.user)}</a></span>
+      <span class="muted">${p ? p.comments + ' geçerli yorum · ' : ''}${new Date(w.at).toLocaleString('tr-TR')}</span>
+      <label><input type="checkbox" class="fol" data-i="${i}" ${w.follow ? 'checked' : ''}> Hesabı takip ediyor</label>
+      ${w.kind === 'win' && winners.some(x => x.kind === 'bak') ? `<button class="soft small" data-s="${i}">Yedekle değiştir</button>` : ''}
+    </div>`;
+  }).join('') : `<p class="muted">Henüz kazanan çekilmedi.</p>`;
+  $('proofLine').textContent = draws.length ? `${draws.length} çekim yapıldı. Kayıtta katılımcı listesi, kurallar, liste parmak izi ve her çekimin rastgele sayısı bulunur.` : '';
+}
+
+function announcement(){
+  const r = rules(); const wins = winners.filter(w => w.kind === 'win'), baks = winners.filter(w => w.kind === 'bak');
+  return `🎁 ${r.title.toUpperCase()} SONUÇLARI 🎁\n\nEdeler Butik Pastaneleri çekilişimize katılan herkese çok teşekkür ederiz! ❤️\n\nKazananlarımız:\n${wins.map((w, i) => `${i + 1}. @${w.user}`).join('\n')}\n${baks.length ? `\nYedekler:\n${baks.map((w, i) => `${i + 1}. @${w.user}`).join('\n')}\n` : ''}\nÇekiliş ${pool.length} katılımcı ve ${entries()} şans arasından yapıldı. Kazananlarımız hediyelerini almak için bize DM'den ulaşabilir. 🎂\n\n📞 0552 233 46 46\n🌐 edelerbutikpastaneleri.com.tr\n\n#EdelerButik #Çekiliş #KaramanPastane`;
+}
+
+function transparencyLog(){
+  const r = rules(); const fmt = s => new Date(s).toLocaleString('tr-TR');
+  const L = [];
+  L.push('EDELER BUTİK PASTANELERİ — ÇEKİLİŞ ŞEFFAFLIK KAYDI', '='.repeat(54), '');
+  L.push(`Çekiliş: ${r.title}`, `Kayıt tarihi: ${fmt(new Date())}`, startedAt ? `İlk çekim: ${fmt(startedAt)}` : 'Henüz çekim yapılmadı.', '');
+  L.push('KURALLAR', `- En az ${r.minTags} farklı hesap etiketlenmeli (kendini, aynı kişiyi tekrar ve hariç hesapları etiketlemek sayılmaz)`,
+    `- ${r.perComment ? 'Her geçerli yorum ayrı bir şans' : 'Her kişi tek şans'}${r.cap ? `, kişi başı en fazla ${r.cap} şans` : ''}`,
+    `- Aynı kişileri tekrar etiketleyen yorumlar ${r.dedupe ? 'bir kez sayıldı' : 'ayrı sayıldı'}`,
+    `- Katılamayan hesaplar: ${r.exclude.join(', ') || 'yok'}`, `- ${r.nWin} kazanan, ${r.nBak} yedek`, '');
+  L.push('ÖZET', `- Toplam yorum: ${comments.length}`, `- Geçerli yorum: ${comments.filter(c => c.ok).length}`, `- Katılımcı: ${pool.length}`, `- Toplam şans: ${entries()}`, '');
+  L.push('LİSTE PARMAK İZİ (SHA-256)', fingerprint, 'Aşağıdaki katılımcı listesinin ("kullanıcı<TAB>şans" satırları, alfabetik, satır sonu \\n) SHA-256 özetidir.', '');
+  L.push('ÇEKİMLER', 'Her çekimde tarayıcının crypto.getRandomValues üreteciyle 0 ile (kalan toplam şans − 1) arasında bir sayı çekildi;', 'kalan katılımcılar alfabetik sırada, şansları kadar ardışık aralık kaplar ve sayının düştüğü aralığın sahibi kazanır.');
+  if (!draws.length) L.push('- Henüz çekim yok.');
+  for (const d of draws) L.push(d.kind === 'swap' ? `${d.no}. Değişiklik: ${d.note} — ${fmt(d.at)}` : `${d.no}. ${d.kind === 'win' ? d.nth + '. kazanan' : d.nth + '. yedek'}: @${d.user} — sayı ${d.roll} / ${d.total} şans, ${d.candidates} aday, kazananın şansı ${d.weight} — ${fmt(d.at)}`);
+  L.push('');
+  L.push('KATILIMCI LİSTESİ (kullanıcı<TAB>şans)', listText || '(boş)', '');
+  L.push('YORUM KONTROLÜ');
+  for (const c of comments) L.push(`${c.ok ? '✓' : '✗'} ${c.author}: ${c.tags.map(t => '@' + t).join(' ') || c.text.slice(0, 80)}${c.ok ? '' : '  [' + c.why + ']'}`);
+  return L.join('\n');
+}
+
+function download(name, text){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
+  a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ---------- events ---------- */
+let tmr;
+$('raw').addEventListener('input', () => { $('sampleNote').hidden = true; clearTimeout(tmr); tmr = setTimeout(() => { evaluate(); save(); }, 350); });
+$('clearBtn').addEventListener('click', () => { $('raw').value = ''; $('sampleNote').hidden = true; evaluate(); save(); $('raw').focus(); });
+$('file').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; let t = await f.text(); try { const j = JSON.parse(t); if (Array.isArray(j)) t = j.map(x => `${x.username || x.user || x.owner?.username || ''}: ${x.text || x.comment || ''}`).join('\n'); } catch (_) {} $('raw').value = t; $('sampleNote').hidden = true; evaluate(); save(); e.target.value = ''; });
+['title', 'nWin', 'nBak', 'minTags', 'perComment', 'dedupe', 'cap', 'exclude'].forEach(id => $(id).addEventListener('input', () => { evaluate(); renderWinners(); save(); }));
+['sound', 'countdown'].forEach(id => $(id).addEventListener('change', save));
+$('filters').addEventListener('click', e => { const f = e.target.dataset.f; if (!f) return; filter = f; [...$('filters').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); renderRows(); });
+$('openStage').addEventListener('click', openStage); $('openStage2').addEventListener('click', openStage);
+$('closeStage').addEventListener('click', closeStage);
+$('drawBtn').addEventListener('click', drawNext);
+$('showFinal').addEventListener('click', showFinal);
+document.addEventListener('keydown', e => {
+  if ($('stage').classList.contains('hidden')) return;
+  if (e.key === 'Escape') closeStage();
+  else if ((e.code === 'Space' || e.key === 'Enter') && document.activeElement?.id !== 'closeStage'){ e.preventDefault(); drawNext(); }
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !$('stage').classList.contains('hidden')) {/* stay open in window */} });
+$('winners').addEventListener('change', e => { if (e.target.classList.contains('fol')){ winners[+e.target.dataset.i].follow = e.target.checked; save(); } });
+$('winners').addEventListener('click', e => {
+  const s = e.target.dataset.s; if (s === undefined) return;
+  const bi = winners.findIndex(w => w.kind === 'bak'); if (bi < 0) return;
+  const old = winners[+s]; const b = winners[bi];
+  draws.push({no: draws.length + 1, kind: 'swap', nth: 0, user: b.user, roll: '-', total: '-', candidates: '-', weight: '-', at: new Date().toISOString()});
+  draws[draws.length - 1].note = `@${old.user} yerine yedek @${b.user} kazanan yapıldı`;
+  winners[+s] = {...b, kind: 'win'}; winners.splice(bi, 1);
+  renderWinners(); renderStageMeta(); save();
+});
+$('copyAnn').addEventListener('click', async e => {
+  const btn = e.currentTarget; const lbl = 'Duyuru metnini kopyala';
+  if (!winners.length){ btn.textContent = 'Önce kazanan çekin'; setTimeout(() => btn.textContent = lbl, 1600); return; }
+  try { await navigator.clipboard.writeText(announcement()); btn.textContent = 'Kopyalandı ✓'; } catch (err) { btn.textContent = 'Kopyalanamadı'; }
+  setTimeout(() => btn.textContent = lbl, 1800);
+});
+$('dlLog').addEventListener('click', () => {
+  const d = new Date(); const stamp = d.toISOString().slice(0, 16).replace(/[:T]/g, '-');
+  download(`edeler-cekilis-kaydi-${stamp}.txt`, transparencyLog());
+});
+$('resetDraw').addEventListener('click', () => {
+  if (winners.length && !confirmReset()) return;
+  winners = []; draws = []; startedAt = null; renderWinners(); renderStageMeta(); save();
+});
+let resetArmed = 0;
+function confirmReset(){ const b = $('resetDraw'); if (Date.now() - resetArmed < 3000){ b.textContent = 'Çekilişi sıfırla'; return true; } resetArmed = Date.now(); b.textContent = 'Emin misiniz? Tekrar basın'; setTimeout(() => b.textContent = 'Çekilişi sıfırla', 3000); return false; }
+
+/* ---------- state ---------- */
+const FIELDS = ['raw', 'title', 'nWin', 'nBak', 'minTags', 'perComment', 'dedupe', 'cap', 'exclude', 'sound', 'countdown'];
+const KEY = 'edeler-cekilis-v2';
+function save(){
+  try { const f = {}; FIELDS.forEach(id => { const el = $(id); f[id] = el.type === 'checkbox' ? el.checked : el.value; });
+    localStorage.setItem(KEY, JSON.stringify({f, winners, draws, startedAt, sample: !$('sampleNote').hidden})); } catch (e) {}
+}
+function load(){
+  let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (d && d.f){
+    FIELDS.forEach(id => { if (d.f[id] === undefined) return; const el = $(id); if (el.type === 'checkbox') el.checked = d.f[id]; else el.value = d.f[id]; });
+    winners = d.winners || []; draws = d.draws || []; startedAt = d.startedAt || null; $('sampleNote').hidden = !d.sample;
+  } else $('raw').value = SAMPLE;
+  evaluate(); renderWinners();
+}
+load();
+})();
+</script>
+</body>
+</html>
